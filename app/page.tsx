@@ -392,15 +392,16 @@ export default function ThistleDoBooking() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
+    const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+  
 
   const heroImages = [
-    { url: 'https://images.unsplash.com/photo-1618767689160-da3fb810aad7?w=1200', alt: 'Cozy shepherd\'s hut interior' },
+    { url: '/shephards.png', alt: 'Cozy shepherd\'s hut interior' },
     { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200', alt: 'Yorkshire moorland sunset' },
     { url: 'https://images.unsplash.com/photo-1571570703598-39eb580a0329?w=1200', alt: 'Luxury glamping exterior' }
   ];
